@@ -1,0 +1,15 @@
+services:
+  gps-consumer:
+    build: .
+    container_name: gps-consumer
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    networks:
+      - app-network
+    restart: on-failure
+
+networks:
+  app-network:
+    external: true
